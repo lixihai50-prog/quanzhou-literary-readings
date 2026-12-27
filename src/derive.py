@@ -2,15 +2,10 @@
 """
 derive.py — 中古汉语 -> 泉州方言文读音 推导引擎 (v2)
 
-加载 rules_model_v2.json（由 stage2i_final.py 生成），根据一个字的《广韵》音韵地位
+加载 rules_model_dictionary.json，根据一个字的《广韵》音韵地位
 （声母 / 等第 / 韵目 / 声调 / 开合 / 清浊）推导其"应该的"泉州文读音。
 
-v2 相对 v1 的改进：
-  * 声母规则增加「輕唇」与「平仄」条件；当前细级表对幫、滂、並的
-    三等轻唇韵目给 h，明母仍按默认声母推导
-  * 韵母规则由 (攝,等,開合,舒入,五音) 升级为
-      (韻目,等,呼,舒入,聲組) → … → (攝)  八级层级回退
-  * 呼（開合）用与 tshet-uinh 一致的 canon_kh() 规范，保证与官方推导器方案完全一致
+声母、韵母和声调规则由《闽南方言大词典》泉州文读拟合。
 
 用法:
     python derive.py 見 三 陽 宕 平 開 全清
@@ -22,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qz_model as Q
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(os.path.dirname(HERE), "model", "rules_model_v2.json")
+MODEL_PATH = os.path.join(os.path.dirname(HERE), "model", "rules_model_dictionary.json")
 
 
 class Deriver:

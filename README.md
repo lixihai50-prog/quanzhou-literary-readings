@@ -12,7 +12,7 @@
 python -X utf8 src/derive.py --model model/rules_model_dictionary.json 匣 二 江 江 入 開 全濁
 ```
 
-文字版呈现词典实录及统计优势，推导程序为每个地位择一输出。文字版按所用词典的单字调号合记去声，程序沿用八个历史调号的输出约定。两处调号口径请分别引用。
+文字版呈现词典实录及统计优势，推导程序为每个地位择一输出。文字版按所用词典的单字调号合记去声，程序也将中古清浊去合记为去声 ⁵。两处调号口径请分别引用。
 
 ## 重建 JavaScript 方案并验证
 
@@ -45,8 +45,16 @@ python -X utf8 src/analyze_quanzhou_dictionary.py
 
 发布的文字版包含人工编排、例字和说明。上述分析程序重算其数据依据，输出的是分析报告。
 
-### 推导规则来源
+### 重算推导规则
 
-当前推导规则在编制时结合了《闽南方言大词典》和此前整理的泉州音表。仓库提供已生成的规则表和 JavaScript 方案，可按上面的步骤重建和验证方案。《广韵》与《闽南方言大词典》的配对统计可独立重跑。
+使用随附的《闽南方言大词典》文读表和《广韵》数据，运行以下命令重新拟合声母、韵母和声调，并输出按简繁字组分开的五折交叉验证结果。重算会覆盖规则表和网页方案。
+
+```sh
+python -X utf8 src/evaluate_dictionary_rules.py
+python -X utf8 src/stage3_build_web.py --model model/rules_model_dictionary.json --scheme-output web/quanzhou_dictionary_scheme.js
+node src/verify/verify_dictionary_scheme.js
+```
+
+2,530 条单一地位配对的五折结果为整音 75.61%、声母 90.24%、韵母 87.83%、声调 93.24%。同字简繁候选归组后划分训练与测试，声调规则也在每一折的训练集单独拟合。
 
 《广韵》字表、反切表、切韵库以及外部词典各有来源与使用条件。发布文件的来源、输入格式和用于比对版本的 SHA-256 指纹见 [数据说明](data/README.md)。

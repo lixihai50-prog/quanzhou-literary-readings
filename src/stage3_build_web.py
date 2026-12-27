@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-stage3_build_web.py  —  阶段三：由 rules_model_v2.json 生成网页版推导器
+stage3_build_web.py  —  由泉州文读规则表生成推导方案
 
 产出:
   1) quanzhou_scheme.js   —— 仿 TshetUinh 推導方案（可直接载入 nk2028 官方推导器）
@@ -52,7 +52,7 @@ QINGCHUN_YUN = ["東","董","送","屋","鍾","腫","用","燭","微","尾","未
                 "廢","文","吻","問","物","元","阮","願","月","陽","養","漾","藥",
                 "凡","范","梵","乏"]
 
-with (args.model or ROOT / "model" / "rules_model_v2.json").open(encoding="utf-8") as fh:
+with (args.model or ROOT / "model" / "rules_model_dictionary.json").open(encoding="utf-8") as fh:
     MODEL = json.load(fh)
 
 INIT_THR = MODEL["meta"]["init_thresholds"]
@@ -109,7 +109,7 @@ def _tone_keys(d):
 
 TONE_VALUE = _tone_keys({"陰平": "33", "陽平": "24", "陰上": "55", "陽上": "22",
                          "陰去": "41", "陽去": "31", "陰入": "4", "陽入": "23"})
-TONE_NO = _tone_keys({"陰平": "1", "陽平": "2", "陰上": "3", "陽上": "4",
+TONE_NO = _tone_keys({"去声": "5", "陰平": "1", "陽平": "2", "陰上": "3", "陽上": "4",
                       "陰去": "5", "陽去": "6", "陰入": "7", "陽入": "8"})
 SUP = {"1": "\u00b9", "2": "\u00b2", "3": "\u00b3", "4": "\u2074",
        "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078"}

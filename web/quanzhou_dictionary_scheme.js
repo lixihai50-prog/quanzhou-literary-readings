@@ -48,7 +48,8 @@ function 聲母規則() {
     case "崇":
       if (平仄 === "平") return "tsʰ";
       return "ts";
-    case "生": case "俟": return "s";
+    case "生": return "s";
+    case "俟": return "k";
 
     // 正齒三音
     case "章": return "ts";
@@ -69,7 +70,7 @@ function 聲母規則() {
     // 喉曉音
     case "曉": case "匣": return "h";
 
-    default: return "s";
+    default: return "k";
   }
 }
 
@@ -110,7 +111,7 @@ function 韻母規則() {
       }
       if (呼 === "合") {
         if (等 === "三") {
-          if (["唇", "齒頭", "正齒二"].includes(聲組)) return "ɔk";
+          if (聲組 === "唇") return "ɔk";
           return "iɔk";
         }
         return "ɔk";
@@ -123,7 +124,7 @@ function 韻母規則() {
     case "鍾":
       if (舒入 === "舒") {
         if (呼 === "合") {
-          if (等 === "三" && ["唇", "半舌"].includes(聲組)) return "ɔŋ";
+          if (等 === "三" && 聲組 === "唇") return "ɔŋ";
           return "iɔŋ";
         }
         return "ɔŋ";
@@ -132,34 +133,19 @@ function 韻母規則() {
 
     // 江攝
     case "江":
-      if (舒入 === "舒") {
-        if (呼 === "開" && 等 === "二" && 聲組 === "舌上") return "ɔŋ";
-        return "aŋ";
-      }
-      if (呼 === "開" && 等 === "二" && ["舌上", "正齒二", "喉影"].includes(聲組)) return "ɔk";
+      if (舒入 === "舒") return "aŋ";
+      if (呼 === "開" && 等 === "二" && 聲組 === "舌上") return "ɔk";
       return "ak";
 
     // 止攝
     case "支":
       if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "齒頭") return "ɯ";
-      if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "正齒二") return "a";
       if (舒入 === "舒" && 呼 === "合") return "ui";
       return "i";
     case "脂":
-      if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "舌頭") return "e";
-      if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "齒頭") return "ɯ";
-      if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "正齒二") return "ai";
-      if (舒入 === "舒" && 呼 === "合") {
-        if (等 === "三" && 聲組 === "正齒二") return "ue";
-        return "ui";
-      }
-      return "i";
     case "之":
       if (舒入 === "舒" && 呼 === "開" && 等 === "三" && ["齒頭", "正齒二"].includes(聲組)) return "ɯ";
-      if (舒入 === "舒" && 呼 === "合") {
-        if (等 === "三" && 聲組 === "正齒二") return "ue";
-        return "ui";
-      }
+      if (舒入 === "舒" && 呼 === "合") return "ui";
       return "i";
     case "微":
       if (舒入 === "舒") {
@@ -170,26 +156,18 @@ function 韻母規則() {
 
     // 遇攝
     case "魚":
-      if (舒入 === "舒") {
-        if (等 === "三") {
-          if (聲組 === "正齒二") return "ɔ";
-          if (呼 === "開") return "ɯ";
-          if (呼 === "合") return "u";
-          return "ɔ";
-        }
-        if (呼 === "開") return "ɯ";
-        return "ɔ";
+      if (舒入 === "舒" && 呼 === "開") {
+        if (等 === "三" && 聲組 === "正齒二") return "ɔ";
+        return "ɯ";
       }
+      if (舒入 === "舒" && 呼 === "合" && 等 === "三") return "u";
       return "ɔ";
     case "虞":
       if (舒入 === "舒" && 呼 === "開") {
         if (等 === "三" && 聲組 === "正齒二") return "ɔ";
         return "ɯ";
       }
-      if (舒入 === "舒" && 呼 === "合") {
-        if (等 === "三" && 聲組 === "正齒二") return "ɔ";
-        return "u";
-      }
+      if (舒入 === "舒" && 呼 === "合") return "u";
       return "ɔ";
     case "模":
       if (舒入 === "舒" && 呼 === "開") {
@@ -201,12 +179,14 @@ function 韻母規則() {
     // 蟹攝
     case "齊":
       if (舒入 === "舒") {
-        if (呼 === "合") return "ui";
+        if (呼 === "合") {
+          if (等 === "四" && 聲組 === "喉曉") return "e";
+          return "ui";
+        }
         return "e";
       }
       return "ai";
     case "佳":
-      if (舒入 === "舒" && 呼 === "開" && 等 === "二" && 聲組 === "喉影") return "ua";
       if (舒入 === "舒" && 呼 === "合") return "ua";
       return "ai";
     case "皆":
@@ -215,16 +195,18 @@ function 韻母規則() {
     case "夬":
       if (舒入 === "舒") {
         if (呼 === "開") {
-          if (等 === "一") return "ai";
-          if (等 === "二") {
-            if (聲組 === "喉影") return "ua";
-            return "ai";
-          }
+          if (["一", "二"].includes(等)) return "ai";
           return "e";
         }
         if (呼 === "合") {
-          if (等 === "二" && 聲組 === "牙") return "ue";
-          return "ua";
+          if (等 === "一") {
+            if (聲組 === "齒頭") return "ui";
+            return "ue";
+          }
+          if (等 === "二") return "uai";
+          if (等 === "三") return "ue";
+          if (聲組 === "喉曉") return "e";
+          return "ui";
         }
         if (等 === "一") return "ue";
         if (等 === "二") return "ai";
@@ -234,15 +216,11 @@ function 韻母規則() {
     case "灰":
       if (舒入 === "舒") {
         if (呼 === "開") {
-          if (等 === "一") return "ai";
-          if (等 === "二") {
-            if (聲組 === "喉影") return "ua";
-            return "ai";
-          }
+          if (["一", "二"].includes(等)) return "ai";
           return "e";
         }
         if (呼 === "合") {
-          if (等 === "一" && ["舌頭", "半舌", "齒頭"].includes(聲組)) return "ui";
+          if (等 === "一" && 聲組 === "齒頭") return "ui";
           return "ue";
         }
         if (等 === "一") return "ue";
@@ -255,17 +233,12 @@ function 韻母規則() {
         if (呼 === "開") return "ai";
         if (呼 === "合") {
           if (等 === "一") {
-            if (["舌頭", "半舌", "齒頭"].includes(聲組)) return "ui";
-            return "ue";
-          }
-          if (等 === "二") {
-            if (聲組 === "喉曉") return "ua";
-            return "uai";
-          }
-          if (等 === "三") {
             if (聲組 === "齒頭") return "ui";
             return "ue";
           }
+          if (等 === "二") return "uai";
+          if (等 === "三") return "ue";
+          if (聲組 === "喉曉") return "e";
           return "ui";
         }
         if (等 === "一") return "ue";
@@ -275,41 +248,46 @@ function 韻母規則() {
       return "ai";
     case "祭":
       if (舒入 === "舒") {
-        if (呼 === "合") {
-          if (等 === "三" && 聲組 === "齒頭") return "ui";
-          return "ue";
-        }
+        if (呼 === "合") return "ue";
         return "e";
       }
       return "ai";
     case "泰":
       if (舒入 === "舒") {
         if (呼 === "開") return "ai";
-        return "ue";
+        if (呼 === "合") return "ue";
+        if (等 === "一") return "ue";
+        if (等 === "二") return "ai";
+        return "e";
       }
       return "ai";
     case "廢":
       if (舒入 === "舒") {
         if (呼 === "開") {
-          if (等 === "一") return "ai";
-          if (等 === "二") {
-            if (聲組 === "喉影") return "ua";
-            return "ai";
-          }
+          if (["一", "二"].includes(等)) return "ai";
           return "e";
         }
-        if (呼 === "合") return "ue";
+        if (呼 === "合") {
+          if (等 === "一") {
+            if (聲組 === "齒頭") return "ui";
+            return "ue";
+          }
+          if (等 === "二") return "uai";
+          if (等 === "三") return "ue";
+          if (聲組 === "喉曉") return "e";
+          return "ui";
+        }
         return "ui";
       }
       return "ai";
 
     // 臻攝
     case "真":
+    case "臻":
       if (舒入 === "舒") {
         if (呼 === "合") return "un";
         return "in";
       }
-      if (呼 === "開" && 等 === "三" && 聲組 === "牙") return "iat";
       if (呼 === "合") return "ut";
       return "it";
     case "諄":
@@ -322,29 +300,14 @@ function 韻母規則() {
         if (呼 === "合") return "un";
         return "in";
       }
-      if (呼 === "開" && 等 === "三" && 聲組 === "牙") return "iat";
-      if (呼 === "合") return "ut";
-      return "it";
-    case "臻":
-      if (舒入 === "舒") {
-        if (呼 === "合") return "un";
-        return "in";
-      }
       if (呼 === "合") return "ut";
       return "it";
     case "欣":
-      if (舒入 === "舒") {
-        if (呼 === "") return "in";
-        return "un";
-      }
-      if (呼 === "合") return "ut";
-      return "it";
     case "痕":
       if (舒入 === "舒") {
         if (呼 === "") return "in";
         return "un";
       }
-      if (呼 === "開" && 等 === "三" && 聲組 === "牙") return "iat";
       if (呼 === "合") return "ut";
       return "it";
 
@@ -354,7 +317,11 @@ function 韻母規則() {
         if (呼 === "開") return "ian";
         return "uan";
       }
-      if (呼 === "開") return "iat";
+      if (呼 === "開") {
+        if (等 === "一") return "uat";
+        if (等 === "二") return "at";
+        return "iat";
+      }
       return "uat";
     case "寒":
       if (舒入 === "舒") {
@@ -366,13 +333,8 @@ function 韻母規則() {
         if (等 === "二") return "an";
         return "ian";
       }
-      if (呼 === "開") {
-        if (等 === "一" && 聲組 === "唇") return "uat";
-        return "at";
-      }
-      if (呼 === "合") return "uat";
-      if (等 === "二") return "at";
-      if (等 === "四") return "iat";
+      if (呼 === "" && 等 === "二") return "at";
+      if (呼 === "" && 等 === "四") return "iat";
       return "uat";
     case "桓":
       if (舒入 === "舒") {
@@ -385,86 +347,90 @@ function 韻母規則() {
           return "ian";
         }
         if (呼 === "合") {
-          if (等 === "四") {
-            if (聲組 === "牙") return "uan";
-            return "ian";
-          }
+          if (等 === "四") return "ian";
           return "uan";
         }
         if (等 === "二") return "an";
         return "ian";
       }
-      if (呼 === "開") {
-        if (等 === "一") {
-          if (聲組 === "唇") return "uat";
-          return "at";
-        }
-        if (等 === "二") return "at";
-        return "iat";
+      if (等 === "一") return "uat";
+      if (等 === "二") {
+        if (呼 === "合") return "uat";
+        return "at";
       }
-      if (呼 === "合") {
-        if (等 === "四" && 聲組 === "喉曉") return "iat";
+      if (等 === "三") {
+        if (呼 === "開") return "iat";
         return "uat";
       }
-      if (等 === "二") return "at";
-      if (等 === "四") return "iat";
-      return "uat";
+      return "iat";
     case "刪":
       if (舒入 === "舒") {
         if (呼 === "合") return "uan";
         return "an";
       }
-      if (呼 === "開") return "at";
-      if (呼 === "合") return "uat";
-      return "ã";
-    case "山":
-      if (舒入 === "舒") {
-        if (呼 === "合") return "uan";
-        return "an";
+      if (等 === "一") return "uat";
+      if (等 === "二") {
+        if (呼 === "合") return "uat";
+        return "at";
       }
-      if (呼 === "合") return "uat";
-      return "at";
-    case "先":
-      if (舒入 === "舒") {
-        if (呼 === "合" && 等 === "四" && 聲組 === "牙") return "uan";
-        return "ian";
-      }
-      if (呼 === "合") {
-        if (等 === "四" && 聲組 === "喉曉") return "iat";
+      if (等 === "三") {
+        if (呼 === "開") return "iat";
         return "uat";
       }
+      return "iat";
+    case "山":
+      if (舒入 === "舒") {
+        if (呼 === "合") {
+          if (等 === "四") return "ian";
+          return "uan";
+        }
+        return "an";
+      }
+      if (呼 === "開") return "at";
+      if (呼 === "合") {
+        if (等 === "四") return "iat";
+        return "uat";
+      }
+      if (等 === "二") return "at";
+      if (等 === "四") return "iat";
+      return "uat";
+    case "先":
+      if (舒入 === "舒") return "ian";
       return "iat";
     case "仙":
       if (舒入 === "舒") {
         if (呼 === "合") return "uan";
         return "ian";
       }
+      if (呼 === "開") return "iat";
       if (呼 === "合") return "uat";
-      return "iat";
+      if (等 === "二") return "at";
+      if (等 === "四") return "iat";
+      return "uat";
 
     // 效攝
     case "蕭": case "宵": return "iau";
     case "肴":
-      if (舒入 === "舒" && 呼 === "開") return "au";
+      if (舒入 === "舒" && 呼 === "開") {
+        if (等 === "二" && 聲組 === "舌上") return "ɔ";
+        return "au";
+      }
       return "iau";
     case "豪":
-      if (舒入 === "舒" && 呼 === "開") {
-        if (等 === "一" && ["唇", "喉影"].includes(聲組)) return "o";
-        return "ɔ";
-      }
+      if (舒入 === "舒" && 呼 === "開") return "ɔ";
       return "iau";
 
     // 果攝
     case "歌":
-      if (舒入 === "舒" && 呼 === "開" && 等 === "一" && ["唇", "半舌", "喉影", "喉曉"].includes(聲組)) return "o";
-      if (舒入 === "舒" && 呼 === "合" && 等 === "三") return "io";
+      if (舒入 === "舒" && 等 === "一" && 呼 === "開" && ["半舌", "喉曉"].includes(聲組)) return "o";
+      if (舒入 === "舒" && 等 === "一" && 呼 === "合" && 聲組 === "齒頭") return "o";
+      if (舒入 === "舒" && 等 === "一" && 呼 === "合" && 聲組 === "喉曉") return "ɔ̃";
       return "ɔ";
     case "戈":
-      if (舒入 === "舒" && 等 === "一" && 呼 === "開" && ["唇", "半舌", "喉影", "喉曉"].includes(聲組)) return "o";
-      if (舒入 === "舒" && 等 === "三") {
-        if (呼 === "") return "ɔ";
-        return "io";
-      }
+      if (舒入 === "舒" && 呼 === "開" && 等 === "一" && ["半舌", "喉曉"].includes(聲組)) return "o";
+      if (舒入 === "舒" && 呼 === "合" && 等 === "一" && 聲組 === "齒頭") return "o";
+      if (舒入 === "舒" && 呼 === "合" && 等 === "一" && 聲組 === "喉曉") return "ɔ̃";
+      if (舒入 === "舒" && 呼 === "合" && 等 === "三") return "io";
       return "ɔ";
 
     // 假攝
@@ -482,56 +448,49 @@ function 韻母規則() {
         }
         return "ɔŋ";
       }
-      if (呼 === "開") {
-        if (等 === "三" && 聲組 === "舌上") return "oʔ";
-        return "iɔk";
-      }
+      if (呼 === "開") return "iɔk";
       return "ɔk";
     case "唐":
-      if (舒入 === "舒") return "ɔŋ";
+      if (舒入 === "舒") {
+        if (呼 === "開" && 等 === "一" && 聲組 === "喉曉") return "aŋ";
+        return "ɔŋ";
+      }
       return "ɔk";
 
     // 梗攝
     case "庚":
       if (舒入 === "舒") {
-        if (呼 === "開" && 等 === "二" && 聲組 === "正齒二") return "iaŋ";
         if (呼 === "開" && 等 === "二" && 聲組 === "牙") return "ŋ";
         if (呼 === "開" && 等 === "三" && 聲組 === "正齒二") return "ŋ";
-        if (呼 === "合" && 等 === "二") {
-          if (聲組 === "喉曉") return "iŋ";
-          return "ɔŋ";
-        }
         return "iŋ";
       }
       return "iak";
     case "耕":
+    case "青":
       if (舒入 === "舒") {
-        if (呼 === "開" && 等 === "二" && 聲組 === "正齒二") return "ŋ";
-        if (呼 === "合") return "ɔŋ";
+        if (呼 === "合" && 等 === "二") return "ɔŋ";
         return "iŋ";
       }
-      if (呼 === "開" && 等 === "二" && 聲組 === "喉曉") return "at";
       return "iak";
     case "清":
-    case "青":
       if (舒入 === "舒") return "iŋ";
       return "iak";
 
     // 曾攝
     case "蒸":
       if (舒入 === "舒") {
-        if (呼 === "合") return "ɔŋ";
+        if (呼 === "" && 等 === "一") return "ŋ";
         return "iŋ";
       }
-      if (呼 === "開" && 等 === "三" && 聲組 === "齒頭") return "it";
+      if (呼 === "合" && 等 === "一") return "ɔk";
       return "iak";
     case "登":
       if (舒入 === "舒") {
         if (呼 === "開" && 等 === "一" && 聲組 === "舌頭") return "iŋ";
-        if (呼 === "合") return "ɔŋ";
+        if (呼 === "合") return "iŋ";
         return "ŋ";
       }
-      if (呼 === "") return "ɔk";
+      if (呼 === "合" && 等 === "一") return "ɔk";
       return "iak";
 
     // 流攝
@@ -540,43 +499,26 @@ function 韻母規則() {
       if (舒入 === "舒" && 呼 === "開" && 等 === "三" && 聲組 === "正齒二") return "o";
       return "iu";
     case "侯":
-      if (舒入 === "舒" && 呼 === "開") {
-        if (等 === "一" && 聲組 === "齒頭") return "o";
-        if (等 === "一" && 聲組 === "喉影") return "au";
-        return "io";
-      }
+      if (舒入 === "舒" && 呼 === "開") return "io";
       return "iu";
     case "幽": return "iu";
 
     // 深攝
     case "侵":
-      if (舒入 === "舒") {
-        if (呼 === "開" && 等 === "三" && 聲組 === "正齒二") return "əm";
-        return "im";
-      }
+      if (舒入 === "舒") return "im";
       return "ip";
 
     // 咸攝
     case "覃":
+    case "談":
+    case "咸":
     case "銜":
       if (舒入 === "舒") {
         if (呼 === "合") return "uan";
         return "am";
       }
-      if (呼 === "開") return "ap";
       if (呼 === "合") return "uat";
-      return "iap";
-    case "談":
-      if (舒入 === "舒") {
-        if (呼 === "合") return "uan";
-        return "am";
-      }
-      if (呼 === "開") {
-        if (等 === "一" && 聲組 === "牙") return "aʔ";
-        return "ap";
-      }
-      if (呼 === "合") return "uat";
-      return "iap";
+      return "ap";
     case "鹽":
     case "添":
       if (舒入 === "舒") {
@@ -584,28 +526,21 @@ function 韻母規則() {
         if (呼 === "合") return "uan";
         return "am";
       }
+      if (呼 === "開") return "iap";
       if (呼 === "合") return "uat";
-      return "iap";
-    case "咸":
-      if (舒入 === "舒") {
-        if (呼 === "開" && 等 === "二" && 聲組 === "牙") return "iam";
-        if (呼 === "合") return "uan";
-        return "am";
-      }
-      if (呼 === "開") return "ap";
-      if (呼 === "合") return "uat";
-      return "iap";
+      return "ap";
     case "嚴":
       if (舒入 === "舒") {
         if (呼 === "開") {
-          if (等 === "三" && 聲組 === "喉影") return "a";
+          if (["一", "二"].includes(等)) return "am";
           return "iam";
         }
         if (呼 === "合") return "uan";
         return "am";
       }
+      if (呼 === "開") return "iap";
       if (呼 === "合") return "uat";
-      return "iap";
+      return "ap";
     case "凡":
       if (舒入 === "舒") {
         if (呼 === "開") {
@@ -615,11 +550,14 @@ function 韻母規則() {
         if (呼 === "合") return "uan";
         return "am";
       }
-      if (呼 === "開" && ["一", "二"].includes(等)) return "ap";
+      if (呼 === "開") {
+        if (["一", "二"].includes(等)) return "ap";
+        return "iap";
+      }
       if (呼 === "合") return "uat";
-      return "iap";
+      return "ap";
 
-    default: return "uan";
+    default: return "ɔŋ";
   }
 }
 
@@ -629,7 +567,7 @@ function 聲調規則() {
   switch (聲) {
     case "平": return 清聲母 ? "¹" : "²";
     case "上": return 清濁 === "全濁" ? "⁴" : "³"; // 次濁歸陰上
-    case "去": return 清聲母 ? "⁵" : "⁶";
+    case "去": return "⁵";
     case "入": return 清聲母 ? "⁷" : "⁸";
     default: return "";
   }
