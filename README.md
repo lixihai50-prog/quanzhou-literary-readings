@@ -45,18 +45,8 @@ python -X utf8 src/analyze_quanzhou_dictionary.py
 
 发布的文字版包含人工编排、例字和说明。上述分析程序重算其数据依据，输出的是分析报告。
 
-### 从新旧字表重算推导规则
+### 推导规则来源
 
-使用随附的分栏 TSV。若要重估与本项目相同的规则，还需自行准备当时使用的旧泉州音表，放入 `data/raw/quanzhou.tsv`。版本比对方式见[数据说明](data/README.md#旧泉州音表)。随附的旧规则表提供复评时使用的基线和声调对应。准备好输入后，下列命令生成新的规则表与复评报告，再将规则表转成可载入网页的方案。
-
-```sh
-node src/verify/stage2k_enum.js
-python -X utf8 src/build_step1.py
-python -X utf8 src/build_quanzhou_v2.py
-python -X utf8 src/build_aligned_v2.py
-python -X utf8 src/evaluate_dictionary_rules.py
-python -X utf8 src/stage3_build_web.py --model model/rules_model_dictionary.json --scheme-output web/quanzhou_dictionary_scheme.js
-node src/verify/verify_dictionary_scheme.js
-```
+当前推导规则在编制时结合了《闽南方言大词典》和此前整理的泉州音表。仓库提供已生成的规则表和 JavaScript 方案，可按上面的步骤重建和验证方案。《广韵》与《闽南方言大词典》的配对统计可独立重跑。
 
 《广韵》字表、反切表、切韵库以及外部词典各有来源与使用条件。发布文件的来源、输入格式和用于比对版本的 SHA-256 指纹见 [数据说明](data/README.md)。

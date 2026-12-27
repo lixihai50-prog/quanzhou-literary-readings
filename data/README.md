@@ -29,10 +29,6 @@
 
 配对程序使用「字头」和「文读」两栏，其余列用于追溯原注和文白分类。古今配对明细由脚本生成。OpenCC 简繁表由配对脚本从固定标签下载。 [OpenCC 1.1.9 单字表](https://github.com/BYVoid/OpenCC/blob/ver.1.1.9/data/dictionary/STCharacters.txt)
 
-## 旧泉州音表
-
-重估新版推导规则需要自行准备当时使用的「漢字音典」旧泉州 TSV，并放入 `data/raw/quanzhou.tsv`。下表保留该输入的指纹供比对。上游现行泉州表与该快照不同，用现行版重估可能会得到不同的结果。重跑《广韵》与新词典的配对只需前述新词典输入。 [漢字音典泉州表](https://github.com/osfans/MCPDict/blob/master/tools/tables/output/%E6%B3%89%E5%B7%9E.tsv)
-
 ## 输入版本指纹
 
 下列指纹对应工作区使用的原始字节。TSV 换行或编码变化也会改变指纹。
@@ -41,6 +37,5 @@
 |---|---|
 | `guangyun.csv` | `48b526649639df67d10c944f34bcb665c27323d4cf8e1db8430a7cf7302b327e` |
 | `反切音韻地位_廣韻反切音韻地位表.csv` | `fa513e197d0dba91298669fb8da3645bbd175ef6793d5246e734df93d4be0a53` |
-| `quanzhou.tsv`（旧泉州音表） | `99324d4cc1e4f4ba47fb34042fd071cbfba9450e6cb801c5957dd7d2993443b2` |
 | `闽南方言大词典.mdx` | `f8a4278e1e677688fa6bfda635e4622e68f4c3ccd2d77158735507cbe6406ae9` |
 | `闽南方言大词典_泉州纯注音文白.tsv` | `5862e37ba833ba781a11cd7791736a80a3358c3a294928a0644b1aa180164e68` |
