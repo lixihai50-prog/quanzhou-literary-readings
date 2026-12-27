@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.mdx
+!/data/raw/闽南方言大词典.mdx
+*.mdd
+*.ddb
+/check-mdx/
+/data/processed/
+/data/raw/quanzhou.tsv
+/data/comparison/*
+!/data/comparison/闽南方言大词典_泉州纯注音文白.tsv
+/docs/09_泉州文读历史归派_大词典资料.md
+/docs/10_泉州文读推导器复评.md

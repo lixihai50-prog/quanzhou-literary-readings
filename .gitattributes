@@ -1,0 +1,5 @@
+/data/raw/*.csv -text
+/data/raw/闽南方言大词典.mdx binary
+/data/raw/quanzhou.tsv -text
+/data/comparison/闽南方言大词典_泉州纯注音文白.tsv -text
+/data/vendor/*.js -text
